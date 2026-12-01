@@ -1,5 +1,6 @@
 import os
 import glob
+import torch
 import cv2
 import numpy as np
 from tqdm import tqdm
@@ -9,6 +10,8 @@ from src.utils import load_yaml_config
 from src.ocr_engine import OCREngine
 from src.exporter import export_cells_to_excel
 
+DEVICE = 0 if torch.cuda.is_available() else "cpu"
+USE_HALF = torch.cuda.is_available()
 
 def reassign_rows_cols_by_geometry(parsed_cells):
     """Gom hàng theo độ gối chiều cao và sắp xếp cột theo trục X."""
@@ -119,8 +122,15 @@ def run_seg_pipeline():
             continue
 
         # Dự đoán Segmentation trên ảnh raw
-        results = model.predict(raw_img, conf=0.25, iou=0.45, verbose=False)[0]
-
+        results = model.predict(
+            raw_img,
+            imgsz=512,
+            conf=0.25,
+            iou=0.45,
+            device=DEVICE,
+            half=USE_HALF,
+            verbose=False
+        )[0]
         # Lưu ảnh vẽ polygon kiểm tra
         debug_plot = results.plot()
         cv2.imwrite(os.path.join(debug_preds_dir, f"seg_{base_name}"), debug_plot)
