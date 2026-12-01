@@ -26,7 +26,6 @@ Quy trình xử lý dữ liệu đi qua 4 giai đoạn chính:
     ├── src/
     │   ├── exporter.py            # Xuất dữ liệu đã tái cấu trúc ra file Excel (.xlsx)
     │   ├── ocr_engine.py          # Xử lý logic nhận diện văn bản và gom nhóm hàng/cột
-    │   ├── tencent_ocr.py         # Module kết nối API Tencent Cloud OCR
     │   └── utils.py               # Các hàm tiện ích xử lý ảnh và hình học
     ├── infer_seg.py               # Pipeline suy luận, cắt mask, gọi OCR và xuất Excel
     ├── prepare_seg_dataset.py     # Script chuyển đổi nhãn JSON sang YOLO Segmentation
@@ -48,7 +47,7 @@ Quy trình xử lý dữ liệu đi qua 4 giai đoạn chính:
 
 **Bước 2: Cài đặt các thư viện phụ thuộc**
 
-    pip install ultralytics opencv-python numpy pandas openpyxl tencentcloud-sdk-python
+    pip install ultralytics opencv-python numpy pandas openpyxl 
 
 ---
 

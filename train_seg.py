@@ -4,7 +4,7 @@ from ultralytics import YOLO
 
 def main():
     print("=" * 70)
-    print("BẮT ĐẦU HUẤN LUYỆN YOLOv8-SEG (INSTANCE SEGMENTATION CHO Ô BẢNG GẤP NẾP)")
+    print("BẮT ĐẦU HUẤN LUYỆN YOLOv8-SEG")
     print("=" * 70)
 
     # Dọn dẹp cache cũ
@@ -23,7 +23,7 @@ def main():
 
     results = model.train(
         data=dataset_yaml,
-        epochs=40,
+        epochs=34,
         batch=4,
         imgsz=512,
         
@@ -51,7 +51,7 @@ def main():
         cos_lr=True,
         patience=15,
 
-        device="cpu",
+        device="0",
         project="runs/seg",
         name="table_cell_seg_model",
         exist_ok=True,

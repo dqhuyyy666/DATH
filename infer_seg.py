@@ -6,8 +6,7 @@ from tqdm import tqdm
 from ultralytics import YOLO
 
 from src.utils import load_yaml_config
-from src.tencent_ocr import TencentOCREngine
-from src.ocr_engine import TableOCREngine
+from src.ocr_engine import OCREngine
 from src.exporter import export_cells_to_excel
 
 
@@ -83,7 +82,7 @@ def crop_polygon_cell(raw_img, points):
 
 def run_seg_pipeline():
     print("=" * 70)
-    print("SUY LUẬN YOLOv8-SEG: RAW IMAGE -> POLYGON MASK -> OCR -> EXCEL")
+    print("TIẾN HÀNH CHẠY LẤY KẾT QUẢ")
     print("=" * 70)
 
     cfg = load_yaml_config("configs/pipeline_config.yaml")
@@ -104,15 +103,7 @@ def run_seg_pipeline():
 
     # Khởi tạo OCR engine
     ocr_type = cfg.get("ocr", {}).get("engine", "tencent")
-    if ocr_type == "tencent":
-        t_cfg = cfg.get("ocr", {}).get("tencent", {})
-        ocr_engine = TencentOCREngine(
-            secret_id=t_cfg.get("secret_id", ""),
-            secret_key=t_cfg.get("secret_key", ""),
-            region=t_cfg.get("region", "ap-guangzhou")
-        )
-    else:
-        ocr_engine = TableOCREngine(languages=["en"], gpu=False)
+    ocr_engine = OCREngine()
 
     img_paths = sorted([p for p in glob.glob(os.path.join(raw_dir, "*.*")) 
                         if p.lower().endswith(('.jpg', '.jpeg', '.png', '.bmp'))])

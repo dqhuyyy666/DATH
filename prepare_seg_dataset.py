@@ -7,7 +7,7 @@ from tqdm import tqdm
 
 def build_seg_dataset(val_ratio=0.2):
     print("=" * 70)
-    print("CHUẨN BỊ TẬP DỮ LIỆU SEGMENTATION (GIỮ NGUYÊN ẢNH RAW & POLYGON GẤP NẾP)")
+    print("CHUẨN BỊ TẬP DỮ LIỆU SEGMENTATION")
     print("=" * 70)
 
     raw_dir = "data/raw"
@@ -17,7 +17,7 @@ def build_seg_dataset(val_ratio=0.2):
     for split in ["train", "val"]:
         os.makedirs(os.path.join(base_dir, "images", split), exist_ok=True)
         os.makedirs(os.path.join(base_dir, "labels", split), exist_ok=True)
-        # Xóa cache cũ nếu có
+        # Xóa cache cũ
         for c_file in glob.glob(os.path.join(base_dir, "labels", split, "*.cache")):
             os.remove(c_file)
 
@@ -31,7 +31,7 @@ def build_seg_dataset(val_ratio=0.2):
         if os.path.exists(json_p):
             valid_samples.append((p, json_p, name))
 
-    print(f"[*] Tìm thấy {len(valid_samples)} mẫu hợp lệ (có đủ ảnh raw và file JSON).")
+    print(f"[*] Tìm thấy {len(valid_samples)} mẫu hợp lệ.")
     if len(valid_samples) == 0:
         print("[!] Không tìm thấy dữ liệu. Hãy kiểm tra lại thư mục data/raw và data/labels.")
         return
@@ -55,7 +55,7 @@ def build_seg_dataset(val_ratio=0.2):
 
         split = "val" if idx in val_indices else "train"
         
-        # Sao chép nguyên bản ảnh raw (không làm biến dạng, giữ nguyên nếp gấp)
+        # Sao chép nguyên bản ảnh raw 
         cv2.imwrite(os.path.join(base_dir, "images", split, f"{name}.jpg"), img)
 
         cells = ann_data.get("cells", ann_data.get("annotations", ann_data.get("shapes", [])))
