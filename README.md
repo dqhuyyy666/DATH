@@ -66,7 +66,8 @@ Kiểm tra đường dẫn trong `configs/dataset.yaml` và chạy lệnh huấn
 > **Lưu ý:** Nếu chạy trên máy có card đồ họa NVIDIA hoặc Google Colab, đảm bảo tham số `device="0"`. Sau khi hoàn tất, tệp trọng số tốt nhất sẽ được lưu tại `runs/seg/table_cell_seg_fast/weights/best.pt`.
 
 ### Bước 3: Chạy suy luận và xuất file Excel
-Bạn nên chuẩn bị sẵn các ảnh vào trong mục data/raw để chạy ra kết quả
+Bạn nên chuẩn bị sẵn các ảnh vào trong mục data/raw để chạy ra kết quả, và hãy lấy file best.pt đặt vào thư mục runs/seg/table_seg_cell_model để sử dụng mô hình của nhóm mình 
+Link best.pt: https://drive.google.com/file/d/1Snd_0_2-5H-j0fsEasCvddrssIhe98oD/view?usp=sharing
 Cấu hình API Key của Tencent Cloud OCR và đường dẫn tới file trọng số `best.pt` trong file `src/infer_seg.py`, sau đó thực thi:
 
     python infer_seg.py
